@@ -1,7 +1,7 @@
 """Actual MNIST dataset downloading, local caching, and leak-free splitting."""
 
-from dataclasses import dataclass
 import os
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
