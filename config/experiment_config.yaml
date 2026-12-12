@@ -1,0 +1,94 @@
+experiment:
+  name: mnist-classification
+  registered_model_name: MNISTClassifier
+  primary_metric: val_accuracy
+  default_stage: Staging
+  production_stage: Production
+
+dataset:
+  name: mnist_784
+  num_classes: 10
+  image_size: 784
+  pixel_min: 0
+  pixel_max: 255
+  train_sample_size: 10000
+  test_sample_size: 2000
+  validation_split: 0.2
+  random_state: 42
+
+training:
+  default_hyperparameters:
+    alpha: 0.0001
+    max_iter: 100
+    penalty: l2
+    loss: log_loss
+    tol: 0.001
+    learning_rate: optimal
+    eta0: 0.0
+    random_state: 42
+
+tuning:
+  # At least 10 distinct configurations for hyperparameter optimization
+  search_space:
+    - alpha: 0.00001
+      max_iter: 100
+      penalty: l2
+      loss: log_loss
+      learning_rate: optimal
+    - alpha: 0.0001
+      max_iter: 100
+      penalty: l2
+      loss: log_loss
+      learning_rate: optimal
+    - alpha: 0.0005
+      max_iter: 100
+      penalty: l2
+      loss: log_loss
+      learning_rate: optimal
+    - alpha: 0.001
+      max_iter: 100
+      penalty: l2
+      loss: log_loss
+      learning_rate: optimal
+    - alpha: 0.01
+      max_iter: 100
+      penalty: l2
+      loss: log_loss
+      learning_rate: optimal
+    - alpha: 0.0001
+      max_iter: 150
+      penalty: l1
+      loss: log_loss
+      learning_rate: optimal
+    - alpha: 0.0005
+      max_iter: 150
+      penalty: l1
+      loss: log_loss
+      learning_rate: optimal
+    - alpha: 0.0001
+      max_iter: 120
+      penalty: elasticnet
+      loss: log_loss
+      learning_rate: optimal
+    - alpha: 0.0005
+      max_iter: 120
+      penalty: elasticnet
+      loss: log_loss
+      learning_rate: optimal
+    - alpha: 0.001
+      max_iter: 150
+      penalty: elasticnet
+      loss: log_loss
+      learning_rate: optimal
+    - alpha: 0.0001
+      max_iter: 200
+      penalty: l2
+      loss: log_loss
+      learning_rate: adaptive
+      eta0: 0.01
+    - alpha: 0.001
+      max_iter: 200
+      penalty: l2
+      loss: log_loss
+      learning_rate: adaptive
+      eta0: 0.05

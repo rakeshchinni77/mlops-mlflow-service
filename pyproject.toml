@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mlops-mlflow-service"
+version = "1.0.0"
+description = "Production MLOps Experiment Tracking and Model Registry Service with MLflow, FastAPI, PostgreSQL, and Docker"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Rakesh Chinni" }
+]
+dependencies = [
+    "fastapi==0.115.6",
+    "uvicorn[standard]==0.34.0",
+    "pydantic==2.10.3",
+    "pydantic-settings==2.7.0",
+    "mlflow==2.17.2",
+    "scikit-learn==1.5.2",
+    "numpy==1.26.4",
+    "pandas==2.2.3",
+    "matplotlib==3.9.4",
+    "psycopg2-binary==2.9.10",
+    "python-dotenv==1.0.1",
+    "pyyaml==6.0.2",
+    "requests==2.32.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx==0.28.1",
+    "pytest==8.3.4",
+    "pytest-cov==6.0.0",
+    "pytest-asyncio==0.25.2",
+    "ruff==0.8.4",
+]
+
+[tool.setuptools.packages.find]
+include = ["api*", "ml_core*", "scripts*"]
+
+[tool.coverage.run]
+source = ["api"]
+omit = [
+    "tests/*",
+    "api/__init__.py",
+    "api/*/__init__.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 80
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
