@@ -30,7 +30,7 @@ wheels/
 !.env.example
 
 # Project Runtime Directories
-data/
+/data/
 artifacts/
 logs/
 mlruns/
